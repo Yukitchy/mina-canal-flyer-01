@@ -1,0 +1,39 @@
+<!doctype html><meta charset=utf-8>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;700;800;900&display=swap" rel=stylesheet>
+<style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1350px;overflow:hidden}
+body{font-family:Inter,sans-serif;position:relative;-webkit-font-smoothing:antialiased;color:#fff;background:#0d0d0d}
+.d{font-family:Anton,sans-serif;font-weight:400;line-height:.88;letter-spacing:.01em}
+.bg{position:absolute;left:0;right:0;top:0;height:860px}.bg img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.sh{position:absolute;left:0;right:0;top:0;height:862px;background:linear-gradient(180deg,rgba(0,0,0,.3) 0,rgba(0,0,0,0) 12%,rgba(0,0,0,0) 62%,#0d0d0d 100%)}
+.spots{position:absolute;right:56px;top:56px;background:#FFD23F;color:#111;font-weight:900;font-size:30px;padding:14px 22px;letter-spacing:.04em}
+.btm{position:absolute;left:56px;right:56px;bottom:52px}
+.free{font-size:270px;color:#FFD23F;display:inline-block;white-space:nowrap}
+.sub{display:block;white-space:nowrap;font-size:28px;font-weight:800;margin-top:16px}
+h1{font-size:84px;margin-top:30px;white-space:nowrap}
+.info{margin-top:18px;font-size:31px;font-weight:700;line-height:1.45}
+.cond{margin-top:14px;font-size:24px;line-height:1.55;opacity:.88}
+.cond li{list-style:none;display:flex;gap:16px;align-items:baseline}.cond b{color:#FFD23F}
+.cta{margin-top:24px;display:inline-block;background:#FFD23F;color:#111;font-weight:900;font-size:34px;padding:18px 28px}
+body.check .bg,body.check .sh,body.check h1,body.check .info,body.check .cond,body.check .cta,body.check .spots{visibility:hidden}
+body.check .free{color:#fff}
+</style><body class=""><div class=bg><img src="y/037.jpg"></div><div class=sh></div>
+<div class=spots>ONLY 4 SPOTS!</div>
+<div class=btm><div class="d free">FREE</div><span class=sub>FOR CANAL PALACE RESIDENTS</span>
+<h1 class=d>AKIHABARA ANIME TOUR</h1>
+<div class=info>Sunday, December 13 · 11:00 AM – 2:00 PM<br>Meet at Canal Palace at 10:30 AM</div>
+<ul class=cond><li><b>01</b>Photos will be taken by an Airbnb photographer</li><li><b>02</b>Please write a review after the tour</li></ul>
+<div class=cta>Comment or DM to join!</div></div>
+<script>
+// FREE と下の行のインク端（左右）を一致させる：下の行の字間を解いて決め、左のずれを margin で消す
+document.fonts.ready.then(()=>{
+  const c=document.createElement('canvas').getContext('2d');
+  const ink=(el,ls)=>{const s=getComputedStyle(el);c.font=`${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;c.letterSpacing=ls||s.letterSpacing;
+    const m=c.measureText(el.textContent);return[-m.actualBoundingBoxLeft,m.actualBoundingBoxRight];};
+  const f=document.querySelector('.free'),s=document.querySelector('.sub');
+  const [fl,fr]=ink(f),[sl0,sr0]=ink(s,'0px'),n=s.textContent.length;
+  const L=((fr-fl)-(sr0-sl0))/(n-1);
+  s.style.letterSpacing=L+'px';const [sl]=ink(s);
+  const [hl]=ink(document.querySelector('h1'));
+  f.style.marginLeft=(hl-fl)+'px';s.style.marginLeft=(hl-sl)+'px';  // 見出しの左端にも揃える
+});
+</script>
